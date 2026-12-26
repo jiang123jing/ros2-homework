@@ -1,0 +1,24 @@
+# 任务 1 验收：/num_pair 发布与订阅
+
+启动顺序：先启动订阅者，再启动发布者。
+
+发布者命令：ros2 run vision_nodes publisher
+订阅者命令：ros2 run vision_nodes subscriber
+
+--- 发布者输出 ---
+[INFO] [1798287717.843900668] [num_pair_publisher]: Publisher started: topic=/num_pair, period=1.00s, start_value=1
+[INFO] [1798287718.816483027] [num_pair_publisher]: Published: num1=1, num2=1
+[INFO] [1798287719.815140214] [num_pair_publisher]: Published: num1=2, num2=2
+[INFO] [1798287720.813255414] [num_pair_publisher]: Published: num1=3, num2=3
+[INFO] [1798287721.813356710] [num_pair_publisher]: Published: num1=4, num2=4
+[INFO] [1798287722.814207141] [num_pair_publisher]: Published: num1=5, num2=5
+[INFO] [1798287723.813668575] [num_pair_publisher]: Published: num1=6, num2=6
+
+--- 订阅者输出 ---
+[INFO] [1798287713.219006720] [num_pair_subscriber]: Subscriber started: topic=/num_pair
+[INFO] [1798287718.818006000] [num_pair_subscriber]: Received: num1=1, num2=1, num1 + num2 = 2
+[INFO] [1798287719.815200163] [num_pair_subscriber]: Received: num1=2, num2=2, num1 + num2 = 4
+[INFO] [1798287720.813507998] [num_pair_subscriber]: Received: num1=3, num2=3, num1 + num2 = 6
+[INFO] [1798287721.816084130] [num_pair_subscriber]: Received: num1=4, num2=4, num1 + num2 = 8
+[INFO] [1798287722.817472850] [num_pair_subscriber]: Received: num1=5, num2=5, num1 + num2 = 10
+[INFO] [1798287723.815580303] [num_pair_subscriber]: Received: num1=6, num2=6, num1 + num2 = 12

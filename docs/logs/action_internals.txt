@@ -1,0 +1,96 @@
+# /count_up 在 ROS 2 图形与 ROS 2 CLI 中暴露的底层实体
+
+# 环境：Ubuntu 24.04.5 LTS + ROS 2 Jazzy，默认 RMW（Fast DDS）
+
+$ ros2 action list -t
+/count_up [vision_interfaces/action/CountUp]
+
+$ ros2 action info /count_up -t
+Action: /count_up
+Action clients: 0
+Action servers: 1
+    /count_up_server [vision_interfaces/action/CountUp]
+
+$ ros2 node info /count_up_server
+/count_up_server
+  Subscribers:
+
+  Publishers:
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /count_up_server/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /count_up_server/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /count_up_server/get_parameters: rcl_interfaces/srv/GetParameters
+    /count_up_server/get_type_description: type_description_interfaces/srv/GetTypeDescription
+    /count_up_server/list_parameters: rcl_interfaces/srv/ListParameters
+    /count_up_server/set_parameters: rcl_interfaces/srv/SetParameters
+    /count_up_server/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+    /count_up: vision_interfaces/action/CountUp
+  Action Clients:
+
+
+$ ros2 topic list --include-hidden-topics -t | grep /count_up
+/count_up/_action/feedback [vision_interfaces/action/CountUp_FeedbackMessage]
+/count_up/_action/status [action_msgs/msg/GoalStatusArray]
+
+$ ros2 service list --include-hidden-services -t | grep /count_up/_action
+/count_up/_action/cancel_goal [action_msgs/srv/CancelGoal]
+/count_up/_action/get_result [vision_interfaces/action/CountUp_GetResult]
+/count_up/_action/send_goal [vision_interfaces/action/CountUp_SendGoal]
+
+$ ros2 topic info /count_up/_action/feedback --verbose
+Type: vision_interfaces/action/CountUp_FeedbackMessage
+
+Publisher count: 1
+
+Node name: count_up_server
+Node namespace: /
+Topic type: vision_interfaces/action/CountUp_FeedbackMessage
+Topic type hash: RIHS01_61e8dd6108c69150519f95cbf565785a9f0239097e1d6b076c7fd1df75fb3593
+Endpoint type: PUBLISHER
+GID: 01.0f.a4.cc.11.bc.8b.79.00.00.00.00.00.00.19.03
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 0
+
+
+$ ros2 topic info /count_up/_action/status --verbose
+Type: action_msgs/msg/GoalStatusArray
+
+Publisher count: 1
+
+Node name: count_up_server
+Node namespace: /
+Topic type: action_msgs/msg/GoalStatusArray
+Topic type hash: RIHS01_6c1684b00f177d37438febe6e709fc4e2b0d4248dca4854946f9ed8b30cda83e
+Endpoint type: PUBLISHER
+GID: 01.0f.a4.cc.11.bc.8b.79.00.00.00.00.00.00.1a.03
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: TRANSIENT_LOCAL
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 0
+
+
+$ ros2 interface show vision_interfaces/action/CountUp
+int32 target
+---
+int32 final_count
+---
+int32 current_count

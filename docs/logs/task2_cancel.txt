@@ -1,0 +1,28 @@
+# 任务 2 验收：target=10 --cancel-after 3（取消）
+
+服务端命令：ros2 run vision_nodes count_up_server
+客户端命令：ros2 run vision_nodes count_up_client 10 --cancel-after 3
+客户端退出码：0
+
+--- 服务端输出 ---
+[INFO] [1798287743.071758887] [count_up_server]: Action server '/count_up' is ready
+[INFO] [1798287745.325287926] [count_up_server]: Accepted goal: target=10
+[INFO] [1798287745.331897966] [count_up_server]: Counting started: target=10
+[INFO] [1798287746.335231326] [count_up_server]: Feedback: current_count=1
+[INFO] [1798287747.341147504] [count_up_server]: Feedback: current_count=2
+[INFO] [1798287748.343958518] [count_up_server]: Feedback: current_count=3
+[INFO] [1798287748.352723221] [count_up_server]: Cancel request received for target=10; accepting cancellation
+[INFO] [1798287749.346188129] [count_up_server]: Goal canceled: final_count=3
+
+--- 客户端输出 ---
+[INFO] [1798287745.316429099] [count_up_client]: Waiting for action server '/count_up'
+[INFO] [1798287745.317542252] [count_up_client]: Connected to action server '/count_up'
+[INFO] [1798287745.318408884] [count_up_client]: Sending goal: target=10, cancel_after=3
+[INFO] [1798287745.327658224] [count_up_client]: Goal ACCEPTED: target=10
+[INFO] [1798287746.335454238] [count_up_client]: Feedback #1: current_count=1
+[INFO] [1798287747.342173002] [count_up_client]: Feedback #2: current_count=2
+[INFO] [1798287748.344261987] [count_up_client]: Feedback #3: current_count=3
+[INFO] [1798287748.345055557] [count_up_client]: Received feedback #3 (cancel threshold 3); calling cancel_goal_async()
+[INFO] [1798287749.352159290] [count_up_client]: Final status: CANCELED
+[INFO] [1798287749.353062600] [count_up_client]: Final result: final_count=3
+[INFO] [1798287749.354351435] [count_up_client]: Goal ended as CANCELED (not SUCCEEDED)

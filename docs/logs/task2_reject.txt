@@ -1,0 +1,15 @@
+# 任务 2 验收：target=0（非法目标）
+
+服务端命令：ros2 run vision_nodes count_up_server
+客户端命令：ros2 run vision_nodes count_up_client 0
+客户端退出码：0
+
+--- 服务端输出 ---
+[INFO] [1798287738.424093232] [count_up_server]: Action server '/count_up' is ready
+[WARN] [1798287740.081105714] [count_up_server]: Rejected goal: target=0 (target must be greater than 0)
+
+--- 客户端输出 ---
+[INFO] [1798287740.075559263] [count_up_client]: Waiting for action server '/count_up'
+[INFO] [1798287740.076271293] [count_up_client]: Connected to action server '/count_up'
+[INFO] [1798287740.076911862] [count_up_client]: Sending goal: target=0
+[WARN] [1798287740.083791374] [count_up_client]: Goal REJECTED: target=0. The server did not start counting.

@@ -1,0 +1,29 @@
+# 任务 2 验收：target=5（正常完成）
+
+服务端命令：ros2 run vision_nodes count_up_server
+客户端命令：ros2 run vision_nodes count_up_client 5
+客户端退出码：0
+
+--- 服务端输出 ---
+[INFO] [1798287726.611934559] [count_up_server]: Action server '/count_up' is ready
+[INFO] [1798287730.336170527] [count_up_server]: Accepted goal: target=5
+[INFO] [1798287730.338573714] [count_up_server]: Counting started: target=5
+[INFO] [1798287731.340550387] [count_up_server]: Feedback: current_count=1
+[INFO] [1798287732.343069462] [count_up_server]: Feedback: current_count=2
+[INFO] [1798287733.344578441] [count_up_server]: Feedback: current_count=3
+[INFO] [1798287734.347003207] [count_up_server]: Feedback: current_count=4
+[INFO] [1798287735.349084803] [count_up_server]: Feedback: current_count=5
+[INFO] [1798287735.350095832] [count_up_server]: Goal succeeded: final_count=5
+
+--- 客户端输出 ---
+[INFO] [1798287728.073060394] [count_up_client]: Waiting for action server '/count_up'
+[INFO] [1798287730.331634410] [count_up_client]: Connected to action server '/count_up'
+[INFO] [1798287730.332582332] [count_up_client]: Sending goal: target=5
+[INFO] [1798287730.339377458] [count_up_client]: Goal ACCEPTED: target=5
+[INFO] [1798287731.341028533] [count_up_client]: Feedback #1: current_count=1
+[INFO] [1798287732.344349019] [count_up_client]: Feedback #2: current_count=2
+[INFO] [1798287733.345871613] [count_up_client]: Feedback #3: current_count=3
+[INFO] [1798287734.348547642] [count_up_client]: Feedback #4: current_count=4
+[INFO] [1798287735.352230092] [count_up_client]: Feedback #5: current_count=5
+[INFO] [1798287735.357332198] [count_up_client]: Final status: SUCCEEDED
+[INFO] [1798287735.358370010] [count_up_client]: Final result: final_count=5
