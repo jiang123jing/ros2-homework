@@ -8,6 +8,8 @@
 
 节点全部用 Python `rclpy`；接口包使用 `ament_cmake` + `rosidl` 生成。三个验收场景（正常完成、非法目标、取消）都在本机实际运行过，截图和完整终端输出都在仓库里。
 
+完整源代码已经贴进 [`作业文档.md`](作业文档.md)；运行截图也换成了 VS Code 编辑器 + 集成终端的实拍截图，旧的纯终端截图仍保留在 `docs/images/` 下。
+
 ## 1. 环境要求
 
 实测环境：
@@ -166,7 +168,7 @@ ros2 run vision_nodes publisher --ros-args -p publish_period:=0.5 -p start_value
 ...
 ```
 
-完整终端输出见 [`docs/logs/task1_pub_sub.txt`](docs/logs/task1_pub_sub.txt)，运行截图见 [`docs/images/task1_pub_sub.png`](docs/images/task1_pub_sub.png)。
+完整终端输出见 [`docs/logs/task1_pub_sub.txt`](docs/logs/task1_pub_sub.txt)；VS Code 运行截图见 [`docs/images/vscode_task1.png`](docs/images/vscode_task1.png)，旧版纯终端截图保留在 [`docs/images/task1_pub_sub.png`](docs/images/task1_pub_sub.png)。
 
 ## 5. 任务 2：CountUp Action
 
@@ -267,9 +269,11 @@ ros2 run vision_nodes count_up_client 10 --cancel-after 3
 
 服务端对应的日志会显示 `Cancel request received ...` 和 `Goal canceled: final_count=3`。完整输出、截图见：
 
-- [`docs/images/task2_success.png`](docs/images/task2_success.png)、[`docs/logs/task2_success.txt`](docs/logs/task2_success.txt)
-- [`docs/images/task2_reject.png`](docs/images/task2_reject.png)、[`docs/logs/task2_reject.txt`](docs/logs/task2_reject.txt)
-- [`docs/images/task2_cancel.png`](docs/images/task2_cancel.png)、[`docs/logs/task2_cancel.txt`](docs/logs/task2_cancel.txt)
+- [`docs/images/vscode_task2_success.png`](docs/images/vscode_task2_success.png)、[`docs/logs/task2_success.txt`](docs/logs/task2_success.txt)
+- [`docs/images/vscode_task2_reject.png`](docs/images/vscode_task2_reject.png)、[`docs/logs/task2_reject.txt`](docs/logs/task2_reject.txt)
+- [`docs/images/vscode_task2_cancel.png`](docs/images/vscode_task2_cancel.png)、[`docs/logs/task2_cancel.txt`](docs/logs/task2_cancel.txt)
+
+上述三张 VS Code 截图的完整代码在 [`作业文档.md`](作业文档.md) 中；旧的纯终端截图（`task2_success.png`、`task2_reject.png`、`task2_cancel.png`）仍然保留。
 
 ### 5.5 看 Action 底层的命令
 
@@ -325,7 +329,7 @@ ros2 run vision_nodes publisher
 
 补充验证：`target=-5` 同样被服务端拒绝；`target=2 --cancel-after 5` 在完成前没有达到取消阈值，客户端如实显示 `SUCCEEDED`；`--cancel-after 0` 由参数解析拒绝。任务 1 的 `publish_period` / `start_value` 参数也试过自定义值。
 
-截图全部来自真实的 xterm 终端窗口（内容为实际运行的节点日志），文字输出另外保存在 `docs/logs/` 中，方便复制和比对。
+现在的主截图来自真实的 VS Code 窗口（编辑器里是源码，集成终端里是实际运行日志）；截图时用 `RCUTILS_CONSOLE_OUTPUT_FORMAT` 省略了日志时间戳，节点命令和输出内容不变。旧的 xterm 纯终端截图仍保留，文字输出另外保存在 `docs/logs/` 中，方便复制和比对。
 
 ## 8. 目录结构
 
@@ -340,7 +344,11 @@ ros2 run vision_nodes publisher
 │   │   ├── task1_pub_sub.png
 │   │   ├── task2_cancel.png
 │   │   ├── task2_reject.png
-│   │   └── task2_success.png
+│   │   ├── task2_success.png
+│   │   ├── vscode_task1.png
+│   │   ├── vscode_task2_cancel.png
+│   │   ├── vscode_task2_reject.png
+│   │   └── vscode_task2_success.png
 │   └── logs
 │       ├── action_internals.txt
 │       ├── environment.txt
